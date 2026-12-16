@@ -401,7 +401,8 @@ test('fake CLI subprocess: timeout kills specific process tree and removes temp 
   let root, descendant;
   await assert.rejects(executeCli('fake prompt', { cliPath: process.execPath, timeoutMs: 400,
     onWorkspace: value => { root = value; }, spawnProcess: (binary, _, options) => {
-      const code = `const {spawn}=require('node:child_process'); const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:'ignore'}); console.log(child.pid); setInterval(()=>{},1000);`;
+      // Reap the descendant before exiting instead of depending on CI's PID 1 to reap an orphan.
+      const code = `const {spawn}=require('node:child_process'); const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:'ignore'}); process.on('SIGTERM',()=>{}); child.on('exit',()=>process.exit(0)); console.log(child.pid); setInterval(()=>{},1000);`;
       const child = spawn(binary, ['-e', code], options);
       child.stdout.once('data', data => { descendant = Number(data.toString().trim()); });
       return child;
