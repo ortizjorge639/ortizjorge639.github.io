@@ -84,6 +84,14 @@ Studio supplies the screen-based navigation grammar; Jorge's palette, identity,
 content, illustrations, and synthesized sounds remain original. The reference
 is the software, never a plastic handheld enclosure.
 
+These application rules describe `/sketchbook/`. The static front door, `/read/`
+library and `/agents/` download page are separate reading surfaces, not paired
+displays. The front door and reading index expose a quiet "Use your own agent"
+link without mandatory chat, audio or an entry delay. The reading index keeps
+its communication audit inside the native "How these notes are presented"
+disclosure. Agent downloads reuse the reading stylesheet and remain usable
+without JavaScript; they do not introduce a model interface.
+
 ## Colors
 
 Blue carries the title screen, status bands, active selection, and navigation.

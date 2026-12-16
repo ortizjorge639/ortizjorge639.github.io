@@ -31,6 +31,7 @@ Change:
 ## Implementation acceptance
 
 - Root landing has useful static HTML and working reading/sketchbook links without JavaScript.
+- Root and reading index also link to `/agents/` without JavaScript. Keep this optional evidence-download path secondary to reading/sketchbook navigation; it uses the visitor's own model, not the hosted frog. The reading audit remains available in the native "How these notes are presented" disclosure.
 - Legacy root hash URLs retain their project/scene destinations.
 - Root does not eagerly load the sketchbook application or guide implementation. Optional chat loads on demand and uses the existing grounded guide, not a new ungoverned bot.
 - Keyboard, reduced-motion, narrow viewport and error/offline paths remain usable.
@@ -38,6 +39,7 @@ Change:
 - Content, source pins, stories, and source snapshots are reviewed together; no private code, customer detail, or new sole-authorship claim is published.
 - Required build/unit/guide/story/browser/responsive/native-touch checks must pass on the exact proposed head. A local resource-admission refusal is neither a pass nor evidence to weaken tests.
 - Release requires independently verifying actual deployed root, reading routes and sketchbook, plus a bounded real guide answer with valid sources. No budget renewal, quota refill, new resources or broader permissions are implied by this UI work.
+- Verify deployed `/agents/` and all four downloads against the build's exact bytes; compare the context, corpus, skill and HTML with the manifest's byte lengths and SHA-256 receipts. Local browser coverage lives in `tests/agents.spec.ts`; a local pass does not establish publication. Static download acceptance makes no provider call and does not refresh the separately hosted guide.
 
 ## Scope
 

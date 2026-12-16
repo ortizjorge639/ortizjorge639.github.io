@@ -2,9 +2,15 @@
 
 **Decision date:** September 19, 2026
 
-**Status:** The disabled-by-default direct-model adapter, explicit YAML configuration and durable conditional quota path are now implemented; see [current runbook](hosted-frog-runbook.md). Hosted release is still blocked on actual F1 resource quota and all deployment/CI gates. The historical design below is preserved as the original provider-separation contract, not evidence that both proposed public backends were deployed.
+**Status:** The disabled-by-default direct-model adapter, explicit YAML configuration and durable conditional quota path are now implemented; see the [current runbook](hosted-frog-runbook.md) for the separately verified direct host and remaining release gates. The historical design below is preserved as the original provider-separation contract, not evidence that both proposed public backends were deployed.
 Documenting this decision does not authorize provisioning, credential changes,
 deployment, or public activation.
+
+The separate `/agents/` static export now offers the same validated public
+evidence to a visitor-owned model without invoking either backend below.
+Downloads and deterministic checkout retrieval do not provision a service,
+renew an allowance or update the hosted corpus. See
+[visitor-owned agent access](../README.md#visitor-owned-agent-access).
 
 ## Problem Statement
 

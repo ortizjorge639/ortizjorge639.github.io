@@ -1,18 +1,22 @@
 # Authoring project flipbooks
 
 `src/stories.ts` exports `projectStories: Record<string, ProjectStory>`.
-`src/story-types.ts` is the shared data contract. The catalog in `src/projects.ts`
+`src/story-types.ts` is the shared data contract. The catalog in
+`src/project-catalog.json`, exposed by `src/projects.ts`,
 owns project identity, descriptions, stack, status, links, and availability.
 Stories supplement that catalog; they do not replace it.
 
 ## Add or revise an entry
 
-1. Start with an approved catalog project. Read its actual public README text
-   in `data/guide-sources.json`, not just snapshot metadata. RepoQuest is the
-   reference story. Do not crawl or infer implementation details from a name.
-2. Add a story keyed by the exact catalog ID, with the same `projectId`. Cite
-   the snapshot's public README using its **commit** SHA, not the README blob
-   SHA: `https://github.com/ortizjorge639/REPO/blob/COMMIT/README.md`.
+1. Start with an approved catalog project. Read its actual approved source text
+   in `data/guide-sources.json`, not just snapshot metadata: a public README,
+   approved public page, or separately authored sanitized narrative. RepoQuest
+   is the reference story. Do not crawl or infer implementation details from a name.
+2. Add a story keyed by the exact catalog ID, with the same `projectId`; preserve
+   existing IDs. Cite a public README using its **commit** SHA, not the README
+   blob SHA: `https://github.com/ortizjorge639/REPO/blob/COMMIT/README.md`.
+   Public-page and curated-narrative entries retain their exact approved URL;
+   never invent a repository link or inspect private code to fill a gap.
 3. Author six beats in order: `need`, `approach`, `flow`, `build`, `details`,
    `use`. Give each a stable lowercase hyphen-separated ID and a specific
    headline. IDs are route targets, not visitor-facing section titles.
@@ -20,6 +24,9 @@ Stories supplement that catalog; they do not replace it.
    Keep claims within the curated facts or cited text. Preserve limitations:
    manual write-back, localhost boundaries, permissions, regeneration,
    browser-local state, in-progress work, and tutorial-versus-app distinctions.
+   For Lineage, explicitly retain broad local Copilot tool access, trusted
+   single-user localhost and the prohibition on public backend exposure.
+   Prompt-lineage filtering is not tool or filesystem isolation.
 5. Use the prescribed visuals below. Prefer the existing Lineage and RepoQuest
    images for their approach beats. Without a screenshot, use `steps` or
    `outcome`; do not invent screenshots, terminals, metrics, or success claims.
@@ -30,10 +37,19 @@ Stories supplement that catalog; they do not replace it.
    node --experimental-strip-types --test scripts/story-content.test.mjs
    ```
 
-No dependencies or source refresh are needed. The validator checks actual
-image files under `public/images`; it does not inspect image dimensions or
+For story-only edits, no dependencies or source refresh are needed. The validator
+checks actual image files under `public/images`; it does not inspect image dimensions or
 verify external URLs over the network. Tests compare the authored citations
 with the pinned public snapshot. Human review is still required for claims.
+
+Stories also feed the guide and generated `/agents/` context/corpus, so their
+copy is public agent evidence, not just player captions. Edit the owning story
+module (`src/stories.ts` composes imported stories and applies source updates),
+then check the final `projectStories` export. Keep catalog caveats and
+contribution disclosures consistent. After revisions, run `npm run test:guide`
+and `npm run build` to validate and regenerate the pack; do not edit
+`dist/agents/` directly. Narrative changes must also match the integrity-checked
+snapshot. Pages publication does not redeploy the hosted guide's corpus.
 
 ## Data and rendering budgets
 
@@ -55,6 +71,8 @@ Scene/source IDs are unique within a story; flow node IDs are unique within a
 visual. Sources must be HTTPS GitHub blob URLs in approved catalog repositories
 under `ortizjorge639`, pinned to a lowercase 40-character commit SHA, or the
 canonical `https://ortizjorge639.github.io/` URL with an optional route fragment.
+The validator also accepts the exact approved public landing pages and, for
+curated projects, their matching narrative URLs in `scripts/source-policy.mjs`.
 Arbitrary external URLs, branch-based blob links, credentials, query strings,
 and traversal paths are not supported.
 
@@ -222,10 +240,9 @@ const draft = {
 } satisfies ProjectStory;
 ```
 
-The production story file contains data and a type-only import, so it works
-in the browser and Node's type-stripping mode without executable relative
-imports. Do not introduce a code generator or source-generated inference as an
-authoring shortcut. This portfolio uses bounded, author-supplied scene data,
+Story modules use authored data and Node-compatible imports so the final export
+works in the browser and Node's type-stripping mode. Do not introduce a code
+generator or source-generated inference as an authoring shortcut. This portfolio uses bounded, author-supplied scene data,
 not RepoQuest's custom HTML/JavaScript theme format.
 
 MP4 export could be a future consumer of the same data; portfolio video

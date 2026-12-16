@@ -36,6 +36,16 @@ Stopping the webapp or expiring AI does NOT stop B1 plan billing. To end standin
 
 ## Frontend, privacy, release
 
+`/agents/` is a separate static Pages artifact, not a hosted API or MCP endpoint.
+Its skill, context, corpus and manifest downloads require no inference or
+hosted allowance. `npm run build` regenerates them from the checkout's validated
+public corpus; it does not redeploy this independently packaged backend.
+Consequently, a Pages/agent-pack release can contain newer evidence than the
+deployed guide. Verify `/agents/` navigation without JavaScript and compare
+served downloads with the candidate build and its manifest receipts; hashes
+establish transfer integrity, not independent authenticity. Preserve the same
+source, privacy and contribution disclosures in both release paths.
+
 The repository variable `GUIDE_API_URL=https://joji-frog-98b551.azurewebsites.net` supplies production `VITE_GUIDE_API` at build time; a PR build remains disconnected. Production deploy still requires all original release gates. Configure `VITE_GUIDE_API=https://<approved-host>.azurewebsites.net` only for the admitted public host. It accepts an exact HTTPS Azure app origin without credentials/path/query; blank stays public-disabled. Both reading and sketchbook share the guide. The public connection must return mode model-api/provider azure-openai; no local-CLI fallback on public failure. Source links are catalog-bound; textContent rendering remains mandatory. Health does not invoke inference and reports configuration separately from real authentication proof.
 
 Questions, bounded history and public excerpts go to Azure OpenAI. Site code stores no transcripts; browser memory resets on reload/page transitions. `store:false` is not a zero-retention promise: flagged prompts/completions can be processed for abuse monitoring and human review, and Global Standard can process outside the resource region. Do not send sensitive information. See https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy . Citation membership validation does not prove factual entailment; partial-grounding flags are shown.
