@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { LIMITS, validateInput } from './guide-input.mjs';
 import { loadSources, retrieveSources, buildPrompt, validateAnswer } from './guide-sources.mjs';
-import { parseConfig, reserve, completeReservation, cosmosStore, executeModel, MODEL_LIMITS } from './hosted-guide.mjs';
+import { parseStartupConfig, reserve, completeReservation, cosmosStore, executeModel, MODEL_LIMITS } from './hosted-guide.mjs';
 
 const publicError = code => ({ code, error: ({ disabled:'Live answers are disabled. Public project notes are still available.', budget_exhausted:'The frog has reached its small public budget. Browse the project notes instead.', busy:'The frog is resting between questions. Please try again in a minute.', rate_limited:'Too many requests. Please wait a minute.', invalid_input:'Please send a valid portfolio question.', timeout:'The question took too long. Please try later.' })[code] || 'Live answers are temporarily unavailable. Browse the public project notes.' });
 async function body(req, deadlineMs) {
@@ -34,10 +34,11 @@ export function createHostedServer({config,store=config.enabled?cosmosStore(conf
       if(req.method==='OPTIONS' && ['/api/guide/status','/api/guide/chat'].includes(req.url)) {
         headers['Access-Control-Allow-Methods']='GET, POST, OPTIONS';headers['Access-Control-Allow-Headers']='Content-Type';return send(204,{});
       }
-      const enabled=config.enabled && !kill() && Date.now()<Date.parse(config.expires);
+      const reason=!config.enabled || kill() ? 'disabled' : Date.now()<Date.parse(config.expires) ? undefined : 'expired';
+      const enabled=config.enabled && !reason;
       if(req.url==='/api/guide/status'&&req.method==='GET') {
         const sources=await corpus;
-        return send(200,{available:!!enabled,mode:'model-api',provider:'azure-openai',authVerified:false,readiness:enabled?'configured_not_inference_verified':'disabled',sourceCount:sources.sourceCount});
+        return send(200,{available:!!enabled,...(reason?{reason}:{}),mode:'model-api',provider:'azure-openai',authVerified:false,readiness:enabled?'configured_not_inference_verified':'disabled',sourceCount:sources.sourceCount});
       }
       if(req.url!=='/api/guide/chat'||req.method!=='POST')return send(404,publicError('invalid_input'));
       if(!enabled)throw Error('disabled');
@@ -74,7 +75,7 @@ export function createHostedServer({config,store=config.enabled?cosmosStore(conf
   return server;
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)) {
-  const config=parseConfig(await readFile(process.env.GUIDE_CONFIG||new URL('../frog.yaml',import.meta.url),'utf8'));
+  const config=parseStartupConfig(await readFile(process.env.GUIDE_CONFIG||new URL('../frog.yaml',import.meta.url),'utf8'));
   const server=createHostedServer({config});
   const port=Number(process.env.PORT||8080);if(!Number.isInteger(port)||port<1||port>65535)throw Error('Invalid port');
   server.listen(port,'0.0.0.0');

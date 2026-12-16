@@ -4,6 +4,15 @@ import { createHash } from 'node:crypto';
 // multiline strings, secrets, or unknown keys. Credentials come from host identity.
 const fields = new Set(['enabled','backend','access','model_provider','endpoint','deployment','origin','ledger_endpoint','expires','lifetime_requests','daily_requests','lifetime_tokens','lifetime_microusd']);
 export function parseConfig(text, now = Date.now()) {
+  return parseHostedConfig(text, now, false);
+}
+// Startup may retain an expired activation for unavailable status reporting.
+// Validate every other field and preserve the original config identity/limits;
+// admission and dispatch still enforce expiry independently.
+export function parseStartupConfig(text, now = Date.now()) {
+  return parseHostedConfig(text, now, true);
+}
+function parseHostedConfig(text, now, allowExpired) {
   const config = {};
   let root = false;
   for (const line of text.split(/\r?\n/)) {
@@ -28,7 +37,7 @@ export function parseConfig(text, now = Date.now()) {
   const ledger = https(config.ledger_endpoint, /^[a-z0-9-]+\.documents\.azure\.com$/);
   if (!/^\/dbs\/[a-z0-9-]+\/colls\/[a-z0-9-]+\/docs\/global$/.test(ledger.pathname)) throw new Error('Expected fixed Cosmos ledger document');
   const expires = Date.parse(config.expires);
-  if (!Number.isFinite(expires) || expires <= now || expires - now > 7 * 86400_000) throw new Error('Activation must expire within seven days');
+  if (!Number.isFinite(expires) || (!allowExpired && expires <= now) || expires - now > 7 * 86400_000) throw new Error('Activation must expire within seven days');
   for (const [key,max] of Object.entries({ lifetime_requests:100, daily_requests:20, lifetime_tokens:2_000_000, lifetime_microusd:2_000_000 })) {
     if (!Number.isSafeInteger(config[key]) || config[key] < 1 || config[key] > max) throw new Error('Missing or excessive '+key);
   }
