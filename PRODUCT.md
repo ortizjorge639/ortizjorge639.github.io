@@ -19,8 +19,9 @@ or recruiting-specific goal has been established.
 
 ## Capabilities and Constraints
 
-- Seven curated projects in `src/projects.ts`, with descriptions and caveats
-  grounded in public READMEs.
+- Twenty projects in `src/project-catalog.json`, exposed by `src/projects.ts`,
+  with descriptions and caveats grounded in approved public snapshots or
+  explicitly sanitized case-study narratives. Preserve their stable IDs.
 - Original project sketches and two actual project captures, clearly distinguished.
 - Screen-based browsing and paged project details in a static GitHub Pages app.
 - Every project has a source-backed six-scene HTML flipbook with manual and
@@ -33,16 +34,27 @@ or recruiting-specific goal has been established.
   each destination/content page, transparent export, and undo.
 - The published portfolio remains static: no accounts, analytics, runtime GitHub
   API, or uploaded ink. An optional localhost-only Copilot CLI bridge supplies
-  real AI guide answers during local development; public AI hosting is deferred.
-  The [agreed production direction](docs/frog-production.md) retains the static
-  site and proposes a disabled-by-default YAML selection between hosted Copilot
-  CLI and a direct model API, sharing the same guide and evidence safeguards.
-  This is not implemented or authorized for public activation; credentials,
-  spending controls, hosting, and GitHub-backed public entitlement remain open.
+  real AI guide answers during local development. A separate bounded direct-model
+  backend is implemented; repository YAML is disabled by default. See the
+  [current runbook](docs/hosted-frog-runbook.md) for its independently managed
+  activation, allowance, privacy and shutdown boundaries. Hosted Copilot
+  entitlement is not assumed, and the local bridge is never a public fallback.
+- `/agents/` offers static skill, readable context, structured corpus and
+  transfer-integrity downloads from the same validated public evidence. It
+  needs no JavaScript, account, key or portfolio inference service. Visitors
+  supply their own model under its provider's terms and costs; the skill must
+  be accompanied by context. Optional checkout retrieval is deterministic and
+  read-only, not an answer engine or MCP service. No private autobiography,
+  private implementation or new ingestion path is included.
 - An original animated frog opens a non-modal upper-screen guide. Answers use
-  portfolio facts and pinned snapshots of the seven approved public READMEs,
+  portfolio facts, approved public snapshots and sanitized narratives,
   with validated source links. Questions and public excerpts are sent to
-  GitHub Copilot only when a visitor explicitly submits a question locally.
+  GitHub Copilot only on explicit local submission; an explicitly configured
+  hosted direct route instead sends them to Azure OpenAI. Static agent downloads
+  invoke neither route and do not update the deployed backend.
+- Lineage's own Copilot CLI has broad local tool access and must remain on
+  trusted single-user localhost. Conversation filtering is not a filesystem
+  sandbox; its public site is a walkthrough, not a hosted application.
 - Keyboard and touch interaction, browser history, reduced motion, readable
   zoom, explicit sound controls, and native-touch coverage must remain usable.
 - Home entry/reload has a button-free blue spinning-frog splash. After the
