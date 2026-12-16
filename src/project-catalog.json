@@ -57,7 +57,7 @@
       "Copilot CLI"
     ],
     "status": "Local-first app",
-    "note": "The application runs on localhost. The project site is a walkthrough, not a hosted multi-user app.",
+    "note": "Trusted single-user localhost only: Copilot CLI has broad local tool access. Do not expose the backend publicly. The project site is a walkthrough, not a hosted multi-user app.",
     "image": "/images/lineage.webp",
     "imageAlt": "Lineage application showing a conversation alongside its branching knowledge tree",
     "site": "https://ortizjorge639.github.io/web-context-graph/",

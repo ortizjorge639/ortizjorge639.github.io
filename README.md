@@ -41,7 +41,7 @@ CI runs the general browser and cross-engine responsive suites on Ubuntu and a r
 
 ## Content and interactions
 
-- `src/project-catalog.json` is the shared eleven-project catalog, exposed by `src/projects.ts` and reviewed November13,2026 against approved public sources. Static `/read/` pages provide a separate documentation reading mode, direct links/refresh and no-JavaScript project browsing. Update descriptions against the public source READMEs before publishing. No private repositories, private saved items, or confidential project details are included.
+- `src/project-catalog.json` is the shared project catalog, exposed by `src/projects.ts` and reviewed November13,2026 against approved public sources. Static `/read/` pages provide a separate documentation reading mode, direct links/refresh and no-JavaScript project browsing. Update descriptions against the public source READMEs before publishing. No private repositories, private saved items, or confidential project details are included.
 - Project cards use original ink illustrations. The project flipbooks combine authored diagrams, source-backed copy, and actual captures for Lineage and RepoQuest. Capture sources: `web-context-graph/site/assets/product-knowledge-tree-desktop.webp` and `repoquest/docs/screenshot.jpg` in Jorge's public repositories.
 - The main menu leads to View Projects and Meet Joji. Both displays change in place: there are no scrolling website sections or project-detail modals. The persistent status strip holds the local date and clock, sound control, and paged help. Date and time stack together in narrow layouts.
 - Home and About share a compact row of GitHub and LinkedIn logo links to the confirmed profiles. X is intentionally omitted until its profile URL is supplied; no handle or contact address is guessed. The two SVG logos come from [Bootstrap Icons](https://github.com/twbs/icons), with the MIT license retained in `public/icons/LICENSE.txt`.
@@ -72,6 +72,18 @@ CI runs the general browser and cross-engine responsive suites on Ubuntu and a r
 - Minimize retains the transcript and draft. Guide options provide Hide and a confirmed Clear conversation; the status-strip Guide button restores a hidden companion. Clearing chat never clears ink. Expand gives the guide more of the paired canvas; keyboard-aware fitting keeps the composer and lower navigation reachable.
 - Fonts are served by Google Fonts (VT323 for pixel-style interface text, DM Sans for the retained original wordmark, and Kalam for drawing annotations), with system fallbacks. Body descriptions use a readable system sans-serif stack. The static site has no analytics, API keys, or runtime GitHub API dependency. Production builds can connect the frog to the dedicated, bounded Azure OpenAI backend; normal local builds remain disconnected unless explicitly configured. The loopback Copilot rehearsal is separate and is never a public fallback.
 
+## Visitor-owned agent access
+
+`/agents/` is a static, no-JavaScript download page linked from the front door and reading index. The build exports `SKILL.md`, readable `context.md`, structured `corpus.json`, and a transfer-integrity `manifest.json`. These are generated from the **same validated public corpus** as the existing guide—no additional repository, URL ingestion, private source access, inference, credentials or runtime service. The visitor uses their own agent/model; their provider's terms and costs apply. Installing the skill alone does not install its evidence: download `context.md` or `corpus.json` beside it. Clients without skills can simply attach the context file.
+
+```sh
+node --experimental-strip-types scripts/agent-evidence.mjs '{"question":"How does Lineage branch conversations?","projectId":"web-context-graph"}'
+```
+
+This optional checkout CLI returns deterministic evidence and citation URLs, not a model answer. It accepts only a bounded question and optional known project ID. The pack records the inherited bundle snapshot date and preserves curated limitations; publication does not establish fresh application execution or individual authorship. Individual snapshot retrieval dates are not exported; commit-pinned source URLs remain attached to evidence. `manifest.json` detects transfer mismatches but is not a signature. No MCP service is needed for static downloads; none is implemented or claimed reachable.
+
+`npm run build` generates the pack after the existing reading/front-door build. `test:guide` includes the agent-pack and final-export copy regressions; `tests/agents.spec.ts` exercises actual static download bytes and no-JavaScript navigation. The hosted guide package is independently released: this Pages candidate does not change that deployed backend's knowledge or allowance.
+
 ## Local AI guide
 
 The frog's live answers use the installed, authenticated **GitHub Copilot CLI**.
@@ -93,7 +105,7 @@ the local bridge. Opening the panel can check bridge availability, but only
 unavailable CLI, timeout, invalid citation, or busy service is reported
 explicitly; the guide does not substitute fake AI answers.
 
-The evidence boundary is the portfolio content (including authored flipbook scenes) and snapshots of the seven
+The evidence boundary is the portfolio content (including authored flipbook scenes) and snapshots of the
 approved public project READMEs. Source links come from validated snapshot
 metadata, not arbitrary model-generated URLs. The guide cannot browse new URLs,
 run repository tools, or act on a visitor's behalf. Readme refresh is an explicit
@@ -147,7 +159,7 @@ navigation, focus, the opening, and shared controllers. Drawing attaches to the
 two screen-local content surfaces rather than the document.
 
 `src/story-types.ts` defines the data-only story contract; `src/stories.ts`
-contains all seven authored stories. `src/story-render.ts` owns the reusable
+contains the authored stories. `src/story-render.ts` owns the reusable
 visuals, `src/story-clock.ts` the deterministic timeline, and
 `src/story-player.ts` the persistent playback controller. Timers update that
 controller rather than rerendering the catalog or resetting Ink every frame.

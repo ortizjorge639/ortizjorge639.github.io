@@ -58,7 +58,8 @@ export function renderPage(catalog, project, assets = '') {
     <div class="article-end">${link('/read/','All projects')}${link('/#projects','Back to the sketchbook')}</div>` : `
     <p class="kicker">Joji’s project notebook</p><h1>${title}</h1>
     <p class="lede">The ideas, the moving parts, and the honest edges. A quieter way to explore what I’m making.</p>
-    <p>${link('/reading-audit.md','Read the communication and architecture audit ↗')}</p>
+    <p>${link('/agents/','Use your own agent')} — take the published project evidence to the model you already use.</p>
+    <details><summary>How these notes are presented</summary><p>${link('/reading-audit.md','Read the communication and architecture audit ↗')}</p></details>
     <p>These notes cite public sources or explicitly disclosed sanitized case-study narratives, not proof that every experiment is a finished service. Pick a project to see what it does, how it fits together, and what is still in progress.</p>
     <form class="project-search" role="search"><label for="project-search">Find a project</label><div><input id="project-search" type="search" placeholder="Try games, AI, or notes" autocomplete="off"><button type="reset">Clear search</button></div><p id="search-status" role="status" aria-live="polite"></p></form><div class="project-index">${catalog.map(p=>`<article data-search-item><p class="kicker">${e(p.categories.join(' / '))} · ${e(p.status)}</p><h2>${link(readingUrl(p),p.title)}</h2><p>${e(p.subtitle)}</p><p>${e(p.description)}</p></article>`).join('')}</div>`;
   const toc = project ? `<aside class="on-this-page" aria-label="On this page"><p>On this page</p>${sections.map((s,i)=>i===1&&!project.problem?'':link(`#${anchors[i]}`,s)).join('')}</aside>` : '';

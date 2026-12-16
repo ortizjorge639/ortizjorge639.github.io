@@ -242,8 +242,8 @@ export const projectStories: Record<string, ProjectStory> = {
       {
         id: 'trusted-localhost', beat: 'use', duration: 8,
         headline: 'Run it on trusted localhost',
-        body: 'Requires an installed, authenticated Copilot CLI with active access. The project site is a walkthrough, not a hosted multi-user service.',
-        visual: { type: 'outcome', result: 'A single-user local workspace. Do not expose the backend publicly.' },
+        body: 'Requires installed, authenticated Copilot CLI with active access and broad local tool access. Keep the backend on trusted localhost; the project site is only a walkthrough.',
+        visual: { type: 'outcome', result: 'A single-user local workspace, not a hosted multi-user service. Do not expose the backend publicly.' },
         sources: ['lineage-readme'],
       },
     ],
